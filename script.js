@@ -1,28 +1,23 @@
 // ===== Things you can change =====
-var whatsappNumber = "910000000000";   // court's WhatsApp number (country code + number)
-var morningPrice = 1200;               // price per hour in the morning
-var eveningPrice = 1500;               // price per hour in the evening
+// Get this link free from formspree.io (steps are explained in the chat).
+// Bookings are emailed to the owner through it.
+var formLink = "https://formspree.io/f/YOUR_FORM_ID";
 
-var morningSlots = ["6:00 AM", "7:00 AM", "8:00 AM", "9:00 AM", "10:00 AM", "11:00 AM"];
-var eveningSlots = ["4:00 PM", "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM"];
-
-var refreshments = [
-  { name: "Water bottle", price: 20 },
-  { name: "Soda", price: 40 },
-  { name: "Sports drink", price: 60 },
-  { name: "Energy drink", price: 120 },
-  { name: "Protein bar", price: 80 },
-  { name: "Paddle rental", price: 100 }
-];
-// ==================================
+var morningPrice = 1200;   // per hour, before 4 PM
+var eveningPrice = 1500;   // per hour, 4 PM onwards
+// =================================
 
 var selectedCourt = "";
-var selectedSlots = [];     // list of objects: { time, price }
-var quantities = [];        // how many of each refreshment
+var selectedSlots = [];   // each item: { time, price }
 
-// Fill the quantity list with zeros
-for (var i = 0; i < refreshments.length; i++) {
-  quantities.push(0);
+// Turn an hour number (like 17) into text (like "5:00 PM")
+function hourToText(hour) {
+  var ampm = hour >= 12 ? "PM" : "AM";
+  var h = hour % 12;
+  if (h === 0) {
+    h = 12;
+  }
+  return h + ":00 " + ampm;
 }
 
 // ----- Step 1: courts -----
@@ -46,14 +41,15 @@ var dateInput = document.getElementById("date");
 dateInput.min = new Date().toISOString().split("T")[0];
 dateInput.addEventListener("change", updateSummary);
 
-function makeSlots(list, price, boxId) {
+// Make slot buttons from hour "start" up to (not including) hour "end"
+function makeSlots(start, end, price, boxId) {
   var box = document.getElementById(boxId);
 
-  for (var i = 0; i < list.length; i++) {
+  for (var hour = start; hour < end; hour++) {
     var btn = document.createElement("button");
     btn.className = "slot";
-    btn.textContent = list[i] + " (Rs " + price + ")";
-    btn.setAttribute("data-time", list[i]);
+    btn.textContent = hourToText(hour);
+    btn.setAttribute("data-time", hourToText(hour) + " - " + hourToText(hour + 1));
     btn.setAttribute("data-price", price);
 
     btn.addEventListener("click", function () {
@@ -66,7 +62,7 @@ function makeSlots(list, price, boxId) {
   }
 }
 
-// Look at all slot buttons and remember the selected ones
+// Look at all the slot buttons and remember the selected ones
 function collectSlots() {
   selectedSlots = [];
   var all = document.querySelectorAll(".slot.selected");
@@ -78,63 +74,18 @@ function collectSlots() {
   }
 }
 
-makeSlots(morningSlots, morningPrice, "morning-slots");
-makeSlots(eveningSlots, eveningPrice, "evening-slots");
+makeSlots(5, 16, morningPrice, "morning-slots");   // 5 AM to 4 PM
+makeSlots(16, 23, eveningPrice, "evening-slots");  // 4 PM to 11 PM
 
-// ----- Step 3: refreshments -----
-var itemsBox = document.getElementById("items");
-
-function makeItems() {
-  for (var i = 0; i < refreshments.length; i++) {
-    var row = document.createElement("div");
-    row.className = "item";
-    row.innerHTML =
-      "<span>" + refreshments[i].name + " - Rs " + refreshments[i].price + "</span>" +
-      "<div class='qty'>" +
-      "<button data-index='" + i + "' data-change='-1'>-</button>" +
-      "<span id='qty-" + i + "'>0</span>" +
-      "<button data-index='" + i + "' data-change='1'>+</button>" +
-      "</div>";
-    itemsBox.appendChild(row);
-  }
-}
-
-makeItems();
-
-// One click listener for all the + and - buttons
-itemsBox.addEventListener("click", function (event) {
-  var btn = event.target;
-  if (btn.tagName !== "BUTTON") {
-    return;
-  }
-
-  var index = Number(btn.getAttribute("data-index"));
-  var change = Number(btn.getAttribute("data-change"));
-
-  quantities[index] = quantities[index] + change;
-  if (quantities[index] < 0) {
-    quantities[index] = 0;
-  }
-
-  document.getElementById("qty-" + index).textContent = quantities[index];
-  updateSummary();
-});
-
-// ----- Step 4: summary and total -----
+// ----- Step 3: summary and total -----
 var summaryBox = document.getElementById("summary");
 
-function getTotals() {
-  var courtTotal = 0;
+function getTotal() {
+  var total = 0;
   for (var i = 0; i < selectedSlots.length; i++) {
-    courtTotal = courtTotal + selectedSlots[i].price;
+    total = total + selectedSlots[i].price;
   }
-
-  var foodTotal = 0;
-  for (var j = 0; j < refreshments.length; j++) {
-    foodTotal = foodTotal + refreshments[j].price * quantities[j];
-  }
-
-  return { court: courtTotal, food: foodTotal, all: courtTotal + foodTotal };
+  return total;
 }
 
 function getSlotText() {
@@ -145,36 +96,23 @@ function getSlotText() {
   return times.join(", ");
 }
 
-function getFoodText() {
-  var lines = [];
-  for (var i = 0; i < refreshments.length; i++) {
-    if (quantities[i] > 0) {
-      lines.push(quantities[i] + " x " + refreshments[i].name);
-    }
-  }
-  return lines.join(", ");
-}
-
 function updateSummary() {
-  var totals = getTotals();
   var html = "";
-
   html += "<p><strong>Court:</strong> " + (selectedCourt || "not chosen yet") + "</p>";
   html += "<p><strong>Date:</strong> " + (dateInput.value || "not chosen yet") + "</p>";
   html += "<p><strong>Time slots:</strong> " + (getSlotText() || "not chosen yet") + "</p>";
-  html += "<p><strong>Court charge:</strong> Rs " + totals.court + "</p>";
-  html += "<p><strong>Refreshments:</strong> " + (getFoodText() || "none") + " (Rs " + totals.food + ")</p>";
-  html += "<p><strong>Total: Rs " + totals.all + "</strong></p>";
-
+  html += "<p><strong>Total: Rs " + getTotal() + "</strong> (pay at the venue)</p>";
   summaryBox.innerHTML = html;
 }
 
 updateSummary();
 
-// ----- Confirm booking on WhatsApp -----
+// ----- Confirm the booking -----
 var error = document.getElementById("error");
+var confirmation = document.getElementById("confirmation");
+var bookButton = document.getElementById("book-btn");
 
-document.getElementById("book-btn").addEventListener("click", function () {
+bookButton.addEventListener("click", function () {
   var name = document.getElementById("name").value.trim();
   var phone = document.getElementById("phone").value.trim();
 
@@ -198,17 +136,50 @@ document.getElementById("book-btn").addEventListener("click", function () {
 
   error.textContent = "";
 
-  var totals = getTotals();
-  var text =
-    "Hi, I want to book a pickleball court.\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "Court: " + selectedCourt + "\n" +
-    "Date: " + dateInput.value + "\n" +
-    "Slots: " + getSlotText() + "\n" +
-    "Refreshments: " + (getFoodText() || "none") + "\n" +
-    "Total: Rs " + totals.all;
+  var bookingText = selectedCourt + " on " + dateInput.value + " at " + getSlotText();
 
-  var link = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
-  window.open(link, "_blank");
+  // This is what the owner receives by email
+  var bookingData = {
+    _subject: "New booking: " + bookingText,
+    booking: bookingText,
+    name: name,
+    phone: phone,
+    total: "Rs " + getTotal()
+  };
+
+  var linkIsSet = formLink.indexOf("YOUR_FORM_ID") === -1;
+
+  if (linkIsSet) {
+    bookButton.textContent = "Booking...";
+    fetch(formLink, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(bookingData)
+    })
+      .then(function (response) {
+        bookButton.textContent = "Confirm booking";
+        if (response.ok) {
+          showConfirmation(name, bookingText, "");
+        } else {
+          error.textContent = "Something went wrong. Please try again or call us.";
+        }
+      })
+      .catch(function () {
+        bookButton.textContent = "Confirm booking";
+        error.textContent = "No internet or server problem. Please try again.";
+      });
+  } else {
+    // The email link is not added yet, so only show the message on screen
+    showConfirmation(name, bookingText, " (Demo mode: the email link is not added yet, so the owner was not notified.)");
+  }
 });
+
+function showConfirmation(name, bookingText, extra) {
+  confirmation.innerHTML =
+    "<h3>Booking confirmed!</h3>" +
+    "<p>Thank you, " + name + ".</p>" +
+    "<p><strong>" + bookingText + "</strong></p>" +
+    "<p>Total: Rs " + getTotal() + " (pay at the venue)." + extra + "</p>";
+  confirmation.style.display = "block";
+  confirmation.scrollIntoView({ behavior: "smooth" });
+}

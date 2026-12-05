@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pickleball Court Vizag</title>
+  <title>The Pickler's Hub - Vizag</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <h1 class="logo">Pickleball Court</h1>
+    <h1 class="logo">The Pickler's Hub</h1>
     <nav>
       <a href="#about">About</a>
       <a href="#location">Location</a>
@@ -19,7 +19,7 @@
 
   <section class="hero">
     <h2>Play pickleball in Vizag</h2>
-    <p>Pick a court, choose your time, add some drinks, and you are set.</p>
+    <p>Pick a court, choose your time, and book in a minute.</p>
     <a href="#booking" class="button">Book a court</a>
   </section>
 
@@ -27,14 +27,17 @@
   <section id="about">
     <h2>About the place and the sport</h2>
     <p>
-      We are a pickleball court in Visakhapatnam. Whether you are playing for
-      the first time or training for a tournament, you are welcome here.
+      The Pickler's Hub is a pickleball court on Beach Road in Lawsons Bay
+      Colony, Visakhapatnam. It is one of the biggest pickleball courts in
+      Andhra Pradesh, built to international standards, and every court can
+      fit up to 6 players.
     </p>
     <p>
       Pickleball mixes tennis, badminton and table tennis. You play with a
       paddle and a light plastic ball on a small court, so it is easy to learn
       and a good workout for all ages.
     </p>
+    <p><strong>Paddles are free for every player.</strong></p>
   </section>
 
   <!-- LOCATION AND TIMINGS -->
@@ -43,46 +46,43 @@
     <div class="info-boxes">
       <div class="box">
         <h3>Address</h3>
-        <p>Your court address here,<br>Visakhapatnam, Andhra Pradesh</p>
-        <p>Phone: +91 00000 00000</p>
+        <p>The Pickler's Hub,<br>Beach Road, Lawsons Bay Colony,<br>Pedda Waltair, Visakhapatnam,<br>Andhra Pradesh 530017</p>
+        <p>Phone: +91 XXXXX XXXXX</p>
       </div>
       <div class="box">
         <h3>Opening hours</h3>
-        <p>Morning: 6:00 AM - 12:00 PM</p>
-        <p>Evening: 4:00 PM - 10:00 PM</p>
-        <p>Open all 7 days</p>
+        <p>Every day: 5:00 AM - 11:00 PM</p>
+        <h3>Prices</h3>
+        <p>Morning and afternoon: Rs 1200 per hour</p>
+        <p>Evening (4 PM onwards): Rs 1500 per hour</p>
       </div>
     </div>
-    <!-- Replace the src below with the Google Maps embed link of the court -->
-    <iframe class="map" src="https://www.google.com/maps?q=Visakhapatnam&output=embed" loading="lazy"></iframe>
+    <iframe class="map" src="https://www.google.com/maps?q=The+Pickler%27s+Hub+Beach+Road+Lawsons+Bay+Colony+Visakhapatnam&output=embed" loading="lazy"></iframe>
   </section>
 
   <!-- BOOKING -->
   <section id="booking">
     <h2>Book your game</h2>
-    <p>We have 4 courts. Follow the 4 steps below.</p>
+    <p>We have 4 courts. Follow the steps below.</p>
 
     <h3>Step 1: Choose a court</h3>
     <div class="court-list">
-      <button class="court" data-name="Court 1"><strong>Court 1</strong><span>Indoor</span></button>
-      <button class="court" data-name="Court 2"><strong>Court 2</strong><span>Indoor</span></button>
-      <button class="court" data-name="Court 3"><strong>Court 3</strong><span>Outdoor</span></button>
-      <button class="court" data-name="Court 4"><strong>Court 4</strong><span>Outdoor</span></button>
+      <button class="court" data-name="Court 1"><strong>Court 1</strong><span>Up to 6 players</span></button>
+      <button class="court" data-name="Court 2"><strong>Court 2</strong><span>Up to 6 players</span></button>
+      <button class="court" data-name="Court 3"><strong>Court 3</strong><span>Up to 6 players</span></button>
+      <button class="court" data-name="Court 4"><strong>Court 4</strong><span>Up to 6 players</span></button>
     </div>
 
     <h3>Step 2: Pick a date and time slots</h3>
     <label for="date">Date:</label>
     <input type="date" id="date">
-    <p class="small">Morning slots are Rs 1200 per hour. Evening slots are Rs 1500 per hour. You can pick more than one slot.</p>
-    <h4>Morning</h4>
+    <p class="small">You can pick more than one slot. Each slot is 1 hour.</p>
+    <h4>Morning and afternoon (Rs 1200 per hour)</h4>
     <div class="slot-list" id="morning-slots"></div>
-    <h4>Evening</h4>
+    <h4>Evening (Rs 1500 per hour)</h4>
     <div class="slot-list" id="evening-slots"></div>
 
-    <h3>Step 3: Add refreshments (optional)</h3>
-    <div id="items"></div>
-
-    <h3>Step 4: Your booking</h3>
+    <h3>Step 3: Your booking</h3>
     <div class="box" id="summary"></div>
 
     <label for="name">Your name:</label>
@@ -91,11 +91,14 @@
     <input type="tel" id="phone" placeholder="Enter your phone number">
 
     <p id="error"></p>
-    <button class="button" id="book-btn">Confirm on WhatsApp</button>
+    <button class="button" id="book-btn">Confirm booking</button>
+
+    <!-- Shown after booking is done -->
+    <div class="box success" id="confirmation"></div>
   </section>
 
   <footer>
-    <p>&copy; 2026 Pickleball Court, Vizag</p>
+    <p>&copy; 2026 The Pickler's Hub, Visakhapatnam</p>
   </footer>
 
   <script src="script.js"></script>
