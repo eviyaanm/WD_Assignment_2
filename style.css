@@ -1,0 +1,439 @@
+/* Colours used on this website:
+   deep navy  = #08122b  (page background, header, footer)
+   dark teal  = #0f3a45  (boxes, buttons, empty spaces)
+   ivory      = #fdfbf0  (all the written text) */
+
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  line-height: 1.7;
+  color: #fdfbf0;
+  background-color: #08122b;
+}
+
+/* Navbar (stays on top while scrolling) */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #08122b;
+  border-bottom: 1px solid rgba(253, 251, 240, 0.2);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: #fdfbf0;
+  text-decoration: none;
+  margin-left: 20px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+nav a:hover {
+  border-bottom-color: #fdfbf0;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #08122b 0%, #0f3a45 100%);
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.hero h2 {
+  font-size: 44px;
+  margin-bottom: 10px;
+  animation: slideUp 0.8s ease both;
+}
+
+.hero p {
+  margin-bottom: 28px;
+  animation: slideUp 0.8s ease 0.2s both;
+}
+
+.hero .button {
+  animation: slideUp 0.8s ease 0.4s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sections */
+section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+.hero {
+  max-width: none;
+}
+
+section h2 {
+  margin-bottom: 15px;
+  font-size: 30px;
+}
+
+section h3 {
+  margin: 30px 0 12px 0;
+}
+
+section h4 {
+  margin: 18px 0 10px 0;
+  font-weight: 600;
+}
+
+section p {
+  margin-bottom: 12px;
+}
+
+.small {
+  font-size: 14px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* Scroll animation: sections fade in when you reach them */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Boxes */
+.info-boxes {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.box {
+  background-color: #0f3a45;
+  border: 1px solid rgba(253, 251, 240, 0.2);
+  padding: 22px;
+  border-radius: 14px;
+  flex: 1;
+  margin-bottom: 15px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.info-boxes .box:hover {
+  transform: translateY(-4px);
+  border-color: rgba(253, 251, 240, 0.6);
+}
+
+.box h3 {
+  margin: 0 0 8px 0;
+}
+
+.box h3:not(:first-child) {
+  margin-top: 16px;
+}
+
+.map {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 14px;
+  background-color: #0f3a45;
+}
+
+/* ===== Keyboard key buttons ===== */
+.key {
+  background-color: #0f3a45;
+  color: #fdfbf0;
+  border: 1px solid rgba(253, 251, 240, 0.35);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  /* the shadow below is the "side" of the key */
+  box-shadow: 0 6px 0 #030814, inset 0 1px 0 rgba(253, 251, 240, 0.25);
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.2s, color 0.2s;
+}
+
+.key:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #030814, inset 0 1px 0 rgba(253, 251, 240, 0.25);
+}
+
+/* Key is pushed down while pressing */
+.key:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 #030814, inset 0 1px 0 rgba(253, 251, 240, 0.25);
+}
+
+/* Down and back up, used by JavaScript so quick taps on phones also show it */
+.key.pop {
+  animation: keyPress 0.3s ease;
+}
+
+@keyframes keyPress {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 6px 0 #030814;
+  }
+  40% {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #030814;
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 6px 0 #030814;
+  }
+}
+
+/* Selected keys turn ivory */
+.key.selected {
+  background-color: #fdfbf0;
+  color: #08122b;
+  box-shadow: 0 6px 0 #a9a58f;
+}
+
+.key.selected:active {
+  box-shadow: 0 0 0 #a9a58f;
+}
+
+/* Main buttons (ivory) */
+.button {
+  display: inline-block;
+  background-color: #fdfbf0;
+  color: #08122b;
+  padding: 14px 30px;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #a9a58f;
+}
+
+.button:hover {
+  box-shadow: 0 8px 0 #a9a58f;
+}
+
+.button:active {
+  box-shadow: 0 0 0 #a9a58f;
+}
+
+.button.pop {
+  animation: buttonPress 0.3s ease;
+}
+
+@keyframes buttonPress {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 6px 0 #a9a58f;
+  }
+  40% {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #a9a58f;
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 6px 0 #a9a58f;
+  }
+}
+
+/* Court buttons */
+.court-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.court {
+  padding: 24px 10px;
+  font-size: 18px;
+}
+
+/* Time slots */
+.slot-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.slot {
+  padding: 12px 8px;
+  font-size: 15px;
+}
+
+.clear-btn {
+  margin-top: 22px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* Progress bar */
+.progress {
+  height: 10px;
+  background-color: #0f3a45;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #fdfbf0;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+/* Summary rows */
+#summary {
+  margin-top: 12px;
+}
+
+.row {
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+.row.done {
+  opacity: 1;
+}
+
+.tick {
+  display: inline-block;
+  width: 22px;
+}
+
+.total {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Small bounce when the total changes */
+.bump {
+  display: inline-block;
+  animation: bump 0.35s ease;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Form */
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin-top: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #fdfbf0;
+  background-color: #0f3a45;
+  border: 1px solid rgba(253, 251, 240, 0.35);
+  border-radius: 10px;
+  color-scheme: dark;
+}
+
+input:focus {
+  outline: none;
+  border-color: #fdfbf0;
+}
+
+#error {
+  font-weight: 700;
+  margin: 18px 0 12px 0;
+}
+
+#error:not(:empty)::before {
+  content: "! ";
+}
+
+/* Footer */
+footer {
+  background-color: #0f3a45;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  nav a {
+    margin: 0 10px;
+  }
+
+  .hero {
+    padding: 80px 20px;
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .info-boxes {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .court-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slot-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* For people who turn off animations in their phone settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
